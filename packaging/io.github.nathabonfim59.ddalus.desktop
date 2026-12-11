@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=ddalus
+GenericName=Fingerprint Manager
+Comment=Enroll fingerprints and choose where they unlock
+Exec=ddalus
+Icon=io.github.nathabonfim59.ddalus
+Terminal=false
+Categories=Settings;Security;
+Keywords=fingerprint;fprintd;biometric;unlock;sudo;polkit;
+StartupWMClass=ddalus

@@ -1,0 +1,61 @@
+# nfpm package definition for .pkg.tar.zst (Arch), .deb and .rpm.
+# Built by `make packages`; VERSION and ARCH come from the Makefile.
+name: ddalus
+arch: ${ARCH}
+platform: linux
+version: ${VERSION}
+version_schema: semver
+release: 1
+section: admin
+priority: optional
+maintainer: nathabonfim59 <dev@nathabonfim59.com>
+description: |
+  Desktop-agnostic fingerprint manager for Linux. Enroll fingerprints with
+  an animated guide and choose where they unlock: sudo, lock screens,
+  polkit admin prompts and 1Password. Works with GNOME, KDE, niri, sway,
+  Hyprland and others through fprintd.
+vendor: ddalus
+homepage: https://github.com/nathabonfim59/ddalus
+license: MIT
+
+depends:
+  - fprintd
+  - polkit
+
+overrides:
+  deb:
+    depends:
+      - fprintd
+      - libpam-fprintd
+      - pkexec | policykit-1
+  rpm:
+    depends:
+      - fprintd
+      - fprintd-pam
+      - polkit
+
+contents:
+  - src: build/ddalus
+    dst: /usr/bin/ddalus
+    file_info:
+      mode: 0755
+  - src: build/ddalus-helper
+    dst: /usr/lib/ddalus/ddalus-helper
+    file_info:
+      mode: 0755
+  - src: packaging/io.github.nathabonfim59.ddalus.desktop
+    dst: /usr/share/applications/io.github.nathabonfim59.ddalus.desktop
+    file_info:
+      mode: 0644
+  - src: packaging/icons/io.github.nathabonfim59.ddalus.svg
+    dst: /usr/share/icons/hicolor/scalable/apps/io.github.nathabonfim59.ddalus.svg
+    file_info:
+      mode: 0644
+  - src: packaging/io.github.nathabonfim59.ddalus.policy
+    dst: /usr/share/polkit-1/actions/io.github.nathabonfim59.ddalus.policy
+    file_info:
+      mode: 0644
+  - src: LICENSE
+    dst: /usr/share/licenses/ddalus/LICENSE
+    file_info:
+      mode: 0644

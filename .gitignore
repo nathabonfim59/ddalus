@@ -1,0 +1,12 @@
+/dist/
+/build/
+/ddalus
+/ddalus-helper
+*.AppImage
+testdata/fuzz/
+
+__pycache__/
+.claude/
+node_modules/
+docs/.vitepress/dist/
+docs/.vitepress/cache/

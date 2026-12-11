@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+  "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>ddalus</vendor>
+  <vendor_url>https://github.com/nathabonfim59/ddalus</vendor_url>
+  <action id="io.github.nathabonfim59.ddalus.configure-pam">
+    <description>Change where your fingerprint is accepted</description>
+    <message>Authentication is required to change fingerprint login settings</message>
+    <icon_name>io.github.nathabonfim59.ddalus</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/ddalus/ddalus-helper</annotate>
+  </action>
+</policyconfig>

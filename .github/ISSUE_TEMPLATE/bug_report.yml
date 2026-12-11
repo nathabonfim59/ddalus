@@ -1,0 +1,36 @@
+name: Bug report
+description: Something does not work as described.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: ddalus version
+      description: Output of `ddalus --version`.
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Distribution and desktop
+      placeholder: Arch, niri
+    validations:
+      required: true
+  - type: input
+    id: reader
+    attributes:
+      label: Fingerprint reader
+      description: From `lsusb`, if you know it.
+  - type: textarea
+    id: pam
+    attributes:
+      label: PAM file
+      description: For problems with sudo, lock screens or polkit, the contents of the file in /etc/pam.d.
+      render: text
