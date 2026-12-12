@@ -50,7 +50,9 @@ func (a *App) fingersPage() fyne.CanvasObject {
 	// The legend sits right under the hands it explains, and the hands,
 	// legend and detail card are centred together as one group.
 	legend := container.NewCenter(container.NewHBox(
-		legendItem(blend(colAccent, colSurfaceHi, 0.72), colAccent, "Added"),
+		legendItem(color.NRGBA{0xb5, 0xda, 0xff, 0xff}, colText, "Selected"),
+		hSpacer(14),
+		legendItem(colOK, color.NRGBA{0x8e, 0xea, 0xc0, 0xff}, "Added"),
 		hSpacer(14),
 		legendItem(colSurfaceHi, colControlEdge, "Not added"),
 	))
